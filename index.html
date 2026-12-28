@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Google 70条AI实用技巧</title>
+<style>
+  :root{
+    --bg:#fbfbfc; --surface:#ffffff; --ink:#17181c; --muted:#5c6068; --faint:#8a8f98;
+    --line:#e6e7eb; --line-strong:#d4d6dc;
+    --blue:#1a73e8; --red:#d93025; --yellow:#e37400; --green:#188038;
+    --blue-soft:#e8f0fe; --red-soft:#fce8e6; --yellow-soft:#fef7e0; --green-soft:#e6f4ea;
+    --shadow:0 1px 2px rgba(20,22,28,.05),0 8px 28px rgba(20,22,28,.06);
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121317; --surface:#1b1c21; --ink:#eceef2; --muted:#a7abb5; --faint:#7c818c;
+      --line:#2a2b32; --line-strong:#3a3b44;
+      --blue:#8ab4f8; --red:#f28b82; --yellow:#fdd663; --green:#81c995;
+      --blue-soft:#1e2c47; --red-soft:#3d2321; --yellow-soft:#3a3115; --green-soft:#1d3325;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button,[role="button"]{min-height:2.25rem}
+  a{color:var(--blue)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+  .dots{display:flex;gap:7px;margin-bottom:22px}
+  .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:var(--blue)} .dots i:nth-child(2){background:var(--red)}
+  .dots i:nth-child(3){background:var(--yellow)} .dots i:nth-child(4){background:var(--green)}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;margin:0;
+    font-size:clamp(34px,6.2vw,60px);line-height:1.18;letter-spacing:.01em;max-width:14em;
+  }
+  .hero h1 .num{color:var(--blue)}
+  .lede{margin:20px 0 0;font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:38em}
+  .lede strong{color:var(--ink)}
+  .hero-meta{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;
+    font-size:14px;color:var(--faint);
+  }
+  .hero-meta b{color:var(--ink);font-weight:600}
+  .source-link{
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;
+    text-decoration:none;font-weight:600;
+  }
+  .source-link:hover{text-decoration:underline}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:52px;padding:40px 0 20px;align-items:start}
+
+  /* ---------- TOC ---------- */
+  .toc{position:sticky;top:24px}
+  .toc h2{font-size:13px;font-weight:600;color:var(--faint);margin:0 0 12px;letter-spacing:.14em}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .toc a{
+    display:flex;align-items:baseline;gap:10px;padding:8px 10px;border-radius:9px;
+    color:var(--muted);text-decoration:none;font-size:15px;min-height:38px;
+    transition:background .15s,color .15s;
+  }
+  .toc a:hover{background:var(--surface);color:var(--ink)}
+  .toc a.active{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+  .toc .idx{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;min-width:1.4em}
+  .toc .range{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+  /* ---------- Search ---------- */
+  .searchbar{
+    display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line-strong);border-radius:14px;padding:4px 6px 4px 16px;
+    box-shadow:var(--shadow);margin-bottom:8px;
+  }
+  .searchbar svg{flex:none;color:var(--faint)}
+  .searchbar input{
+    flex:1;min-width:0;border:0;background:none;color:var(--ink);
+    font-size:16px;padding:10px 0;outline:none;min-height:40px;
+  }
+  .searchbar input::placeholder{color:var(--faint)}
+  .searchbar button{
+    flex:none;border:0;background:none;color:var(--muted);cursor:pointer;
+    padding:6px 12px;border-radius:9px;font-size:14px;display:none;
+  }
+  .searchbar button:hover{color:var(--ink)}
+  .searchbar.has-query button{display:block}
+  .result-note{font-size:13.5px;color:var(--faint);margin:0 2px 26px;min-height:1.4em}
+
+  /* ---------- Scenes ---------- */
+  .scene{scroll-margin-top:22px;padding:30px 0 8px}
+  .scene:first-of-type{padding-top:6px}
+  .scene-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .scene-no{
+    font-family:var(--serif);font-size:15px;font-weight:700;
+    padding:2px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .scene-head h2{font-family:var(--serif);font-size:clamp(24px,3.6vw,31px);margin:0;line-height:1.3}
+  .scene-desc{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .c-blue .scene-no{background:var(--blue-soft);color:var(--blue)}
+  .c-red .scene-no{background:var(--red-soft);color:var(--red)}
+  .c-yellow .scene-no{background:var(--yellow-soft);color:var(--yellow)}
+  .c-green .scene-no{background:var(--green-soft);color:var(--green)}
+
+  .tips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tip{
+    display:flex;gap:15px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:18px 18px 16px;scroll-margin-top:22px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .tip:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .tip .n{
+    font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25;
+    min-width:1.9em;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .c-blue .tip .n{color:var(--blue)} .c-red .tip .n{color:var(--red)}
+  .c-yellow .tip .n{color:var(--yellow)} .c-green .tip .n{color:var(--green)}
+  .tip h3{margin:1px 0 4px;font-size:16.5px;line-height:1.45;font-weight:650}
+  .tip p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+  .tip:target{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  mark{background:var(--yellow-soft);color:inherit;border-radius:3px;padding:0 1px}
+  .hidden{display:none!important}
+  .empty{
+    display:none;text-align:center;color:var(--muted);padding:56px 20px;
+    border:1px dashed var(--line-strong);border-radius:16px;font-size:15.5px;
+  }
+  .empty.show{display:block}
+
+  /* ---------- Closing ---------- */
+  .closing{
+    margin:52px 0 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:30px 30px 26px;box-shadow:var(--shadow);
+  }
+  .closing h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,28px);margin:0 0 10px}
+  .closing>p{color:var(--muted);margin:0 0 20px;max-width:40em}
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pick{
+    display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);
+    border-radius:14px;padding:16px;min-height:44px;transition:border-color .15s;
+  }
+  .pick:hover{border-color:var(--line-strong)}
+  .pick .pn{font-family:var(--serif);font-weight:700;font-size:14px}
+  .pick .pt{display:block;font-weight:650;font-size:16px;margin:5px 0 3px;line-height:1.45}
+  .pick .pd{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+
+  footer{padding:40px 0 56px;color:var(--faint);font-size:13.5px;line-height:1.75}
+  footer p{margin:0 0 6px;max-width:46em}
+  footer a{word-break:break-all}
+
+  .totop{
+    position:fixed;right:18px;z-index:20;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);
+    background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);
+    display:none;align-items:center;justify-content:center;
+  }
+  .totop.show{display:flex}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:860px){
+    .hero{padding:36px 0 28px}
+    .layout{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:28px}
+    .toc{position:static;margin-bottom:22px}
+    .toc ol{grid-template-columns:repeat(3,1fr);gap:8px}
+    .toc a{
+      flex-direction:column;align-items:flex-start;gap:1px;
+      background:var(--surface);border:1px solid var(--line);
+      padding:10px 12px;border-radius:12px;font-size:13.5px;min-height:56px;white-space:nowrap;
+    }
+    .toc a.active{border-color:var(--line-strong)}
+    .toc .range{margin-left:0}
+    .tips{grid-template-columns:minmax(0,1fr)}
+    .picks{grid-template-columns:minmax(0,1fr)}
+    .closing{padding:24px 20px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Google 官方 <span class="num">70</span> 条 AI 实用技巧</h1>
+    <p class="lede">这 70 条看似零散，其实是一条主线：<strong>AI 正在从聊天框里搬出来</strong>——随口说、就地用、后台办、离线跑。下面按 9 个场景整理，每条只留「能干什么」。</p>
+    <div class="hero-meta">
+      <span><b>70</b> 条技巧</span>
+      <span><b>9</b> 个场景</span>
+      <span>Google 官方 @NewsFromGoogle · 2026-12-23</span>
+      <a class="source-link" href="https://x.com/newsfromgoogle/status/2135763894199050439" target="_blank" rel="noopener">查看 X 原帖
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="场景目录">
+      <h2>目录 · 9 个场景</h2>
+      <ol id="tocList"></ol>
+    </nav>
+
+    <main>
+      <div class="searchbar" id="searchbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="搜技巧：试试「简历」「机票」「订阅」「离线」" aria-label="搜索技巧" autocomplete="off" />
+        <button id="clearSearch" type="button">清除</button>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite"></p>
+
+      <div id="scenes"></div>
+      <div class="empty" id="empty">没有找到匹配的技巧，换个关键词试试。</div>
+
+      <section class="closing" id="closing">
+        <h2>70 条不用全记</h2>
+        <p>先挑最烦你的两三件用起来。用顺手两三个，比收藏整份清单有用——比如从这三条开始：</p>
+        <div class="picks">
+          <a class="pick" href="#tip-36">
+            <span class="pn" style="color:var(--yellow)">第 36 条</span>
+            <span class="pt">清一遍忘退订的订阅</span>
+            <span class="pd">查 6 个月收据，列出还在自动续费的清单。</span>
+          </a>
+          <a class="pick" href="#tip-6">
+            <span class="pn" style="color:var(--blue)">第 6 条</span>
+            <span class="pt">把常用提示词存成技能</span>
+            <span class="pd">Chrome Skills：任何网页敲「/」就能复用。</span>
+          </a>
+          <a class="pick" href="#tip-65">
+            <span class="pn" style="color:var(--red)">第 65 条</span>
+            <span class="pt">给重要账号设通行密钥</span>
+            <span class="pd">两分钟安全检查，顺手防钓鱼。</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>来源：Google 官方账号 @NewsFromGoogle 于 2026-12-23 在 X 发布的《70 of our most helpful tips and prompts of 2026》。本页为中文转述整理，非逐字翻译，版权归原作者所有；部分功能有地区、设备和订阅限制，以官方说明为准。</p>
+        <p>原帖：<a href="https://x.com/newsfromgoogle/status/2135763894199050439" target="_blank" rel="noopener">https://x.com/newsfromgoogle/status/2135763894199050439</a></p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+var SCENES = [
+  { name:"工作办公", desc:"简历、文档、会议、表格——办公软件里的 AI 已经能直接干活。", color:"blue", tips:[
+    ["零散经历改简历","把原始笔记 + 目标岗位给 Gemini，输出量化、适配 ATS 的要点。"],
+    ["动口写文档翻邮件","Gmail / Docs / Keep 里语音口述草稿、查收件箱。"],
+    ["Meet 63 种语言实时同传","参会人各选自己想听的语言和字幕。"],
+    ["Sheets 一次填 3000 格","=AI 函数批量补全 / 调研，每格带网页出处。"],
+    ["Docs / Drive 原生协作 Markdown","预览、评论、版本历史都有。"],
+    ["Chrome Skills","好用提示词存成一键技能，任何网页敲「/」复用。"],
+    ["Gmail 大白话搜邮件","直接提问拿 AI 概览，长邮件串一键摘要。"],
+    ["Meet 一页速记 + 跟进","只留决策和待办，散会一键起草跟进邮件。"],
+    ["Vids 生成 AI 视频","2027-01-31 前免费额度涨到每月 25 条。"]
+  ]},
+  { name:"日常效率", desc:"语音、摄像头、后台代办——不用打开聊天框，AI 就在手边。", color:"red", tips:[
+    ["Gemini 笔记本归档项目","一门课 / 一次求职 / 一趟旅行一个空间。"],
+    ["导入旧 AI 的聊天与偏好","换助手不用从零开始。"],
+    ["Live 摄像头 / 屏幕共享","对准说明书、报错灯直接问，还能代办整理。"],
+    ["语音听今日简报","邮件日程念给你听，动嘴归档删除。"],
+    ["Pixel 桌面用嘴造小组件","描述一句生成专属工具。"],
+    ["Chrome auto browse 跑腿","订车位、改订单，付款前等你确认。"],
+    ["Gemini Agent 标签页","一条对话管全天，简报、草稿、日历都包。"],
+    ["Rambler 清理口水词","语音输入自动变干净文字。"],
+    ["Search Live 边聊边看","语音 + 摄像头问搜索，链接同步上屏。"],
+    ["AI Mode 持续盯梢","抢票、降价、活动，有动静发提醒。"]
+  ]},
+  { name:"学习研究", desc:"讲义变测验、资料变幻灯片，抽象概念还能转成 3D 模型。", color:"yellow", tips:[
+    ["Canvas 把讲义变测验 / 闪卡 / 计算器",""],
+    ["Notebook 手机录音收讲课与灵感","与资料一起对话引用。"],
+    ["资料转幻灯片 / 视频概览","先改大纲再渲染。"],
+    ["对话里生成可旋转 3D 模型讲抽象概念",""],
+    ["Search 里直接出题自测","带逐题解析。"],
+    ["Circle to Search 一次圈多个目标一起问",""],
+    ["Translate 定制听说练习与发音纠错",""]
+  ]},
+  { name:"编程构建", desc:"多 Agent 并行开发、草图变应用，还有能离线跑的本地模型。", color:"green", tips:[
+    ["Antigravity 多 Agent 并行开发","云端跑测试交 PR。"],
+    ["手绘草图拍照变可交互网页应用",""],
+    ["AI Studio 做全栈网页 / 原生安卓 App","浏览器里预览。"],
+    ["Project Genie 文字 / 照片造可漫游 3D 世界",""],
+    ["Docs MCP + Agent Skills 治 AI 写旧 API","通过率 96.3%，少用 63% token。"],
+    ["API 文件切片","只看需要的几页，只付那部分钱。"],
+    ["Gemma 4 离线跑","手机、树莓派、笔记本、消费级显卡都能本地运行。"]
+  ]},
+  { name:"购物理财", desc:"比价、盯降价、揪自动续费——花钱之前先让 AI 算一遍。", color:"blue", tips:[
+    ["Wallet / Drive / Photos 接入个人智能","理财报税更懂你。"],
+    ["Chrome 侧栏总结长页、对比商品","不切窗口。"],
+    ["揪出忘退订的自动续费","查 6 个月收据列清单。"],
+    ["Lens 逛二手店随拍鉴货、查行情",""],
+    ["卡死预算挑礼物","描述 + 爱好 + 金额上限一起给。"],
+    ["Universal Cart 跨店管愿望单、优惠码、降价提醒",""],
+    ["Price Insights 跨商家比价 + 降价通知",""]
+  ]},
+  { name:"居家穿搭健康", desc:"软装、试穿、做饭救急、训练计划，家里的事也能问 AI。", color:"red", tips:[
+    ["Gemini for Home 连续对话","不用每句喊唤醒词。"],
+    ["拍房间照 + 报尺寸","拿软装家具建议。"],
+    ["传自拍 + 衣服截图","下单前看整身效果。"],
+    ["Photos 自动建电子衣橱并虚拟试穿",""],
+    ["做饭救急换食材","报冰箱剩菜出 30 分钟菜谱。"],
+    ["Health Coach 按目标 / 器械 / 伤病动态调训练计划",""],
+    ["Ask YouTube / Music 按心情定制信息流与播客摘要",""]
+  ]},
+  { name:"出行旅行", desc:"行程、机票、地图、实时翻译，出门在外全程有 AI 跟着。", color:"yellow", tips:[
+    ["Canvas 把零散想法变完整行程草案",""],
+    ["智能眼镜耳边实时翻译 70+ 语言 + 导航",""],
+    ["Flight Deals 用大白话淘特价机票",""],
+    ["Ask Maps 问复杂真实问题","带内行提示。"],
+    ["秒搜 Maps 收藏清单里哪家现在有位",""],
+    ["导航途中动嘴问沿途信息",""],
+    ["定预算同屏对比多种旅行风格",""],
+    ["AI Mode 盯机票价格变动发邮件",""]
+  ]},
+  { name:"照片修图", desc:"换画风、自动剪集锦、一句话修图，只改局部其余不动。", color:"green", tips:[
+    ["Video Remix 给日常视频换画风",""],
+    ["零散片段自动踩点剪集锦",""],
+    ["Ask Photos 一句话修图",""],
+    ["Photos 2026 年度回顾",""],
+    ["连相册生成贴合你生活的定制图",""],
+    ["Nano Banana 3 只改局部","其余不动。"]
+  ]},
+  { name:"安全与家庭", desc:"防诈骗、查 AI 生成、管孩子手机——安全感也是功能。", color:"blue", tips:[
+    ["Ask Family Link 聊天式管孩子手机权限",""],
+    ["SynthID Detector 查图片 / 视频 / 音频是否 AI 生成",""],
+    ["看清广告背后是谁、有没有用生成式 AI",""],
+    ["两分钟安全检查 + 换通行密钥防钓鱼",""],
+    ["识破广告诈骗并举报","Gemini 拦下 99%+ 违规广告。"],
+    ["Pixel 陌生来电由 Gemini 先盘问",""],
+    ["圈选 / Lens 一秒查诈骗短信",""],
+    ["Android 17 内置家长控制","时长、夜间锁机、分级过滤。"],
+    ["设最多 10 位账号恢复联系人","防丢手机锁号。"]
+  ]}
+];
+
+var CN_NUM = ["一","二","三","四","五","六","七","八","九"];
+var tocList = document.getElementById("tocList");
+var scenesEl = document.getElementById("scenes");
+var n = 0;
+
+SCENES.forEach(function(scene, si){
+  var start = n + 1, end = n + scene.tips.length;
+
+  var li = document.createElement("li");
+  var a = document.createElement("a");
+  a.href = "#scene-" + (si + 1);
+  a.dataset.scene = si + 1;
+  a.innerHTML = '<span class="idx">' + CN_NUM[si] + '</span><span>' + scene.name +
+    '</span><span class="range">' + start + "–" + end + "</span>";
+  li.appendChild(a);
+  tocList.appendChild(li);
+
+  var sec = document.createElement("section");
+  sec.className = "scene c-" + scene.color;
+  sec.id = "scene-" + (si + 1);
+  var html = '<div class="scene-head"><span class="scene-no">场景' + CN_NUM[si] +
+    "</span><h2>" + scene.name + "</h2></div>" +
+    '<p class="scene-desc">' + scene.desc + '</p><div class="tips">';
+  scene.tips.forEach(function(tip){
+    n++;
+    html += '<article class="tip" id="tip-' + n + '" data-text="' +
+      (n + " " + tip[0] + " " + tip[1]).replace(/"/g, "&quot;") + '">' +
+      '<div class="n">' + n + '</div><div><h3>' + tip[0] + "</h3>" +
+      (tip[1] ? "<p>" + tip[1] + "</p>" : "") + "</div></article>";
+  });
+  html += "</div>";
+  sec.innerHTML = html;
+  scenesEl.appendChild(sec);
+});
+
+/* ---------- Search ---------- */
+var input = document.getElementById("search");
+var searchbar = document.getElementById("searchbar");
+var note = document.getElementById("resultNote");
+var empty = document.getElementById("empty");
+var closing = document.getElementById("closing");
+
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function applySearch(){
+  var q = input.value.trim();
+  searchbar.classList.toggle("has-query", !!q);
+  var tips = scenesEl.querySelectorAll(".tip");
+  if(!q){
+    tips.forEach(function(t){
+      t.classList.remove("hidden");
+      t.querySelectorAll("mark").forEach(function(m){ m.replaceWith(m.textContent); });
+    });
+    scenesEl.querySelectorAll(".scene").forEach(function(s){ s.classList.remove("hidden"); });
+    note.textContent = "";
+    empty.classList.remove("show");
+    closing.classList.remove("hidden");
+    return;
+  }
+  var re = new RegExp("(" + esc(q) + ")", "gi");
+  var hits = 0;
+  tips.forEach(function(t){
+    var match = t.dataset.text.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+    t.classList.toggle("hidden", !match);
+    t.querySelectorAll("h3,p").forEach(function(el){
+      el.innerHTML = el.textContent.replace(re, "<mark>$1</mark>");
+    });
+    if(match) hits++;
+  });
+  scenesEl.querySelectorAll(".scene").forEach(function(s){
+    var any = s.querySelector(".tip:not(.hidden)");
+    s.classList.toggle("hidden", !any);
+  });
+  note.textContent = hits ? ("找到 " + hits + " 条与「" + q + "」相关的技巧") : "";
+  empty.classList.toggle("show", hits === 0);
+  closing.classList.toggle("hidden", true);
+}
+input.addEventListener("input", applySearch);
+document.getElementById("clearSearch").addEventListener("click", function(){
+  input.value = ""; applySearch(); input.focus();
+});
+
+/* ---------- Scrollspy ---------- */
+var tocLinks = tocList.querySelectorAll("a");
+if("IntersectionObserver" in window){
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        tocLinks.forEach(function(l){
+          l.classList.toggle("active", l.dataset.scene === e.target.id.replace("scene-", ""));
+        });
+      }
+    });
+  }, { rootMargin: "-15% 0px -70% 0px" });
+  scenesEl.querySelectorAll(".scene").forEach(function(s){ spy.observe(s); });
+}
+
+/* ---------- Back to top ---------- */
+var totop = document.getElementById("totop");
+window.addEventListener("scroll", function(){
+  totop.classList.toggle("show", window.scrollY > 700);
+}, { passive:true });
+totop.addEventListener("click", function(){
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+</script>
+</body>
+</html>
